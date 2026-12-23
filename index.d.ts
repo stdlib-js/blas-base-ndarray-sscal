@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,17 +16,28 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
+
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@esm/index.d.ts"/>
+
+import { float32ndarray } from '@stdlib/types/ndarray';
 
 /**
-* BLAS level 1 routine to multiply a one-dimensional single-precision floating-point ndarray by a scalar constant.
+* Multiplies a one-dimensional single-precision floating-point ndarray by a scalar constant.
 *
-* @module @stdlib/blas-base-ndarray-sscal
+* ## Notes
+*
+* -   The function expects the following ndarrays:
+*
+*     -   a one-dimensional input ndarray.
+*     -   a zero-dimensional ndarray containing a scalar constant.
+*
+* @param arrays - array-like object containing ndarrays
+* @returns input ndarray
 *
 * @example
 * var Float32Vector = require( '@stdlib/ndarray-vector-float32' );
 * var Float32Tensor0D = require( '@stdlib/ndarray-tensor0d-float32' );
-* var sscal = require( '@stdlib/blas-base-ndarray-sscal' );
 *
 * var x = new Float32Vector( [ 1.0, 2.0, 3.0, 4.0, 5.0 ] );
 *
@@ -38,12 +49,9 @@
 * var bool = ( y === x );
 * // returns true
 */
-
-// MODULES //
-
-var main = require( './main.js' );
+declare function sscal( arrays: [ float32ndarray, float32ndarray ] ): float32ndarray;
 
 
 // EXPORTS //
 
-module.exports = main;
+export = sscal;
